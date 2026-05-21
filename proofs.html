@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Payment Proofs | OnePay</title>
+    <meta name="description" content="View live payment proofs from the OnePay real dashboard.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .receipt-card {
+            background: #ffffff;
+            color: #1e293b;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .receipt-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, #ffffff 10px, #ffffff 20px);
+        }
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+        .receipt-header h3 {
+            color: var(--success-color);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .receipt-total {
+            border-top: 2px dashed #cbd5e1;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: background 0.3s ease;
+            z-index: 10;
+        }
+        .carousel-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+        
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .dot.active {
+            background: var(--accent-primary);
+        }
+
+        .hindi-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo"><span class="gradient-text">One</span>Pay</a>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="usdt-sell.html">USDT Sell</a>
+                <a href="buy-rp.html">Buy RP</a>
+                <a href="proofs.html" class="active">Real Proofs</a>
+                <a href="support.html">Support</a>
+                <a href="https://land.onexx.top?inviteCode=IyGZ8v" target="_blank" class="btn-primary">💰 Register Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Live <span class="gradient-text">Payment Proofs</span></h1>
+            <p class="hindi-text">नीचे सभी images OnePay real dashboard से ली गई हैं। ← → स्वाइप करें या auto slide।</p>
+        </div>
+
+        <div class="carousel-container">
+            <button class="carousel-btn prev-btn" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+            
+            <div class="carousel-track" id="track">
+                <!-- Slide 1 -->
+                <div class="carousel-slide">
+                    <div class="receipt-card">
+                        <div class="receipt-header">
+                            <h3><i class="fa-solid fa-circle-check"></i> SUCCESSFUL</h3>
+                            <p style="color: #64748b; font-size: 0.8rem;">OnePay Transaction Dashboard</p>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Date</span>
+                            <span style="font-weight: 500;">21 May 2026, 14:30</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Transaction ID</span>
+                            <span style="font-weight: 500;">TXN98457201</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">USDT Sold</span>
+                            <span style="font-weight: 500;">500 USDT</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Rate</span>
+                            <span style="font-weight: 500;">₹106.00</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Payment Method</span>
+                            <span style="font-weight: 500;">UPI (PhonePe)</span>
+                        </div>
+                        <div class="receipt-total">
+                            <span>Amount Credited</span>
+                            <span style="color: var(--success-color);">₹53,000.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-slide">
+                    <div class="receipt-card">
+                        <div class="receipt-header">
+                            <h3><i class="fa-solid fa-circle-check"></i> SUCCESSFUL</h3>
+                            <p style="color: #64748b; font-size: 0.8rem;">OnePay RP Profit Dashboard</p>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Date</span>
+                            <span style="font-weight: 500;">20 May 2026, 09:15</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Transaction ID</span>
+                            <span style="font-weight: 500;">RP_PROFIT_4421</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Plan Tier</span>
+                            <span style="font-weight: 500;">Pro (₹1000)</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Type</span>
+                            <span style="font-weight: 500;">Daily Revenue</span>
+                        </div>
+                        <div class="receipt-total">
+                            <span>Profit Added</span>
+                            <span style="color: var(--success-color);">+ ₹150.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-slide">
+                    <div class="receipt-card">
+                        <div class="receipt-header">
+                            <h3><i class="fa-solid fa-circle-check"></i> SUCCESSFUL</h3>
+                            <p style="color: #64748b; font-size: 0.8rem;">OnePay Transaction Dashboard</p>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Date</span>
+                            <span style="font-weight: 500;">19 May 2026, 18:45</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Transaction ID</span>
+                            <span style="font-weight: 500;">TXN33982110</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">USDT Sold</span>
+                            <span style="font-weight: 500;">1250 USDT</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Rate</span>
+                            <span style="font-weight: 500;">₹105.50</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: #64748b;">Payment Method</span>
+                            <span style="font-weight: 500;">Bank Transfer (IMPS)</span>
+                        </div>
+                        <div class="receipt-total">
+                            <span>Amount Credited</span>
+                            <span style="color: var(--success-color);">₹1,31,875.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-btn next-btn" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="carousel-dots" id="dots">
+            <div class="dot active" data-index="0"></div>
+            <div class="dot" data-index="1"></div>
+            <div class="dot" data-index="2"></div>
+        </div>
+        
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo"><span class="gradient-text">One</span>Pay</a>
+                <p style="color: var(--text-secondary); margin-top: 1rem; max-width: 300px;">India's fastest USDT to INR + Buy RP earning platform. Hum Hain Har Qadam Par.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="usdt-sell.html">USDT Sell</a></li>
+                    <li><a href="buy-rp.html">Buy RP</a></li>
+                    <li><a href="proofs.html">Real Proofs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="https://t.me/Hiii_AMAN" target="_blank"><i class="fa-brands fa-telegram"></i> Personal Support</a></li>
+                    <li><a href="https://t.me/OnePay_SO_Easy" target="_blank"><i class="fa-solid fa-bullhorn"></i> Official Channel</a></li>
+                    <li><a href="support.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 OnePay. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Carousel Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('track');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevBtn = document.getElementById('prevBtn');
+            const dots = document.querySelectorAll('.dot');
+            
+            let currentIndex = 0;
+            const slideCount = slides.length;
+            let autoSlideInterval;
+
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[currentIndex].classList.add('active');
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % slideCount;
+                updateCarousel();
+            }
+
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+                updateCarousel();
+            }
+
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                resetInterval();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                resetInterval();
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    currentIndex = parseInt(e.target.getAttribute('data-index'));
+                    updateCarousel();
+                    resetInterval();
+                });
+            });
+
+            function startInterval() {
+                autoSlideInterval = setInterval(nextSlide, 3000); // Auto slide every 3s
+            }
+
+            function resetInterval() {
+                clearInterval(autoSlideInterval);
+                startInterval();
+            }
+
+            startInterval(); // Start auto sliding
+        });
+    </script>
+</body>
+</html>

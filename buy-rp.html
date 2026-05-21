@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy RP - Earn Daily Revenue | OnePay</title>
+    <meta name="description" content="Add INR, choose your order, and complete to add profit daily.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .pricing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            backdrop-filter: blur(16px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-primary);
+        }
+        .pricing-card.popular {
+            border-color: var(--accent-secondary);
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(139, 92, 246, 0.1) 100%);
+        }
+        .popular-badge {
+            position: absolute;
+            top: 1rem;
+            right: -2rem;
+            background: var(--accent-secondary);
+            color: white;
+            padding: 0.5rem 3rem;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+        }
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+        }
+        .price span {
+            font-size: 1.5rem;
+            margin-right: 0.25rem;
+        }
+        .features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+        }
+        .features li i {
+            color: var(--accent-primary);
+        }
+        .how-it-works {
+            margin-top: 5rem;
+            padding: 4rem 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+        }
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--border-color);
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .timeline-content {
+            width: 45%;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-primary);
+            z-index: 2;
+        }
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 50px;
+            }
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+            }
+            .timeline-content {
+                width: 100%;
+            }
+            .timeline-icon {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo"><span class="gradient-text">One</span>Pay</a>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="usdt-sell.html">USDT Sell</a>
+                <a href="buy-rp.html" class="active">Buy RP</a>
+                <a href="proofs.html">Real Proofs</a>
+                <a href="support.html">Support</a>
+                <a href="https://land.onexx.top?inviteCode=IyGZ8v" target="_blank" class="btn-primary">💰 Register Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Buy RP & <span class="gradient-text">Earn Daily</span></h1>
+            <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Select an order tier and start generating steady revenue on a daily basis. Order Revenue – Per Order & 30 Days.</p>
+        </div>
+
+        <section class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <div class="price"><span>₹</span>100</div>
+                <p style="color: var(--text-secondary);">Perfect for beginners looking to test the platform.</p>
+                <ul class="features">
+                    <li><i class="fa-solid fa-check"></i> Instant Order Processing</li>
+                    <li><i class="fa-solid fa-check"></i> Daily Revenue Generation</li>
+                    <li><i class="fa-solid fa-check"></i> 24/7 Support Access</li>
+                </ul>
+                <a href="https://land.onexx.top?inviteCode=IyGZ8v" target="_blank" class="btn-outline" style="width: 100%; display: block; text-align: center;">Get Started</a>
+            </div>
+
+            <div class="pricing-card popular">
+                <div class="popular-badge">POPULAR</div>
+                <h3>Growth</h3>
+                <div class="price"><span>₹</span>500</div>
+                <p style="color: var(--text-secondary);">The most popular tier for steady daily income.</p>
+                <ul class="features">
+                    <li><i class="fa-solid fa-check"></i> Priority Order Processing</li>
+                    <li><i class="fa-solid fa-check"></i> Enhanced Daily Returns</li>
+                    <li><i class="fa-solid fa-check"></i> Dedicated Account Manager</li>
+                    <li><i class="fa-solid fa-check"></i> Exclusive Telegram Tips</li>
+                </ul>
+                <a href="https://land.onexx.top?inviteCode=IyGZ8v" target="_blank" class="btn-primary" style="width: 100%; display: block; text-align: center;">Select Plan</a>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Pro</h3>
+                <div class="price"><span>₹</span>1000</div>
+                <p style="color: var(--text-secondary);">For users aiming for maximum revenue potential.</p>
+                <ul class="features">
+                    <li><i class="fa-solid fa-check"></i> VIP Order Processing</li>
+                    <li><i class="fa-solid fa-check"></i> Maximum Daily Returns</li>
+                    <li><i class="fa-solid fa-check"></i> VIP Support Access</li>
+                </ul>
+                <a href="https://land.onexx.top?inviteCode=IyGZ8v" target="_blank" class="btn-outline" style="width: 100%; display: block; text-align: center;">Go Pro</a>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">How It Works</h2>
+            <p style="text-align: center; color: var(--text-secondary);">Complete orders to add profit directly to your account.</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="timeline-content">
+                        <h4>1. Add INR</h4>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Sell your USDT via the platform to add INR to your OnePay wallet.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <div class="timeline-content">
+                        <h4>2. Go to "Buy RP"</h4>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Navigate to the Buy RP section and browse available orders.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fa-solid fa-hand-pointer"></i></div>
+                    <div class="timeline-content">
+                        <h4>3. Choose Order</h4>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Select an order amount (₹100, ₹500, ₹1000, etc.) that suits your budget.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="timeline-content">
+                        <h4>4. Click "Receive"</h4>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Initiate the order. The system will start processing it immediately.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fa-solid fa-coins"></i></div>
+                    <div class="timeline-content">
+                        <h4>5. Profit Added</h4>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Once the order is complete, the profit is automatically credited to your balance!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo"><span class="gradient-text">One</span>Pay</a>
+                <p style="color: var(--text-secondary); margin-top: 1rem; max-width: 300px;">India's fastest USDT to INR + Buy RP earning platform. Hum Hain Har Qadam Par.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="usdt-sell.html">USDT Sell</a></li>
+                    <li><a href="buy-rp.html">Buy RP</a></li>
+                    <li><a href="proofs.html">Real Proofs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="https://t.me/Hiii_AMAN" target="_blank"><i class="fa-brands fa-telegram"></i> Personal Support</a></li>
+                    <li><a href="https://t.me/OnePay_SO_Easy" target="_blank"><i class="fa-solid fa-bullhorn"></i> Official Channel</a></li>
+                    <li><a href="support.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 OnePay. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
